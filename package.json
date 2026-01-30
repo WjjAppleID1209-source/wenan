@@ -1,0 +1,18 @@
+{
+  "name": "copywriting-manager",
+  "version": "1.0.0",
+  "description": "新媒体文案文档管理系统",
+  "main": "public/index.html",
+  "scripts": {
+    "build": "echo 'Build complete'",
+    "dev": "netlify dev",
+    "start": "netlify dev"
+  },
+  "dependencies": {
+    "dotenv": "^16.0.3"
+  },
+  "devDependencies": {
+    "@netlify/functions": "^1.0.0",
+    "netlify-cli": "^12.0.0"
+  }
+}

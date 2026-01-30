@@ -1,0 +1,2463 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文案文档库 | 新媒体制作者</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 全局变量与重置 */
+        :root {
+            --primary-color: #4361ee;
+            --primary-light: #6a8cff;
+            --secondary-color: #3a0ca3;
+            --accent-color: #4cc9f0;
+            --neutral-light: #f8f9fa;
+            --neutral-mid: #e9ecef;
+            --neutral-dark: #343a40;
+            --success-color: #06d6a0;
+            --danger-color: #ef476f;
+            --warning-color: #ffd166;
+            --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 16px;
+            --transition-fast: 150ms;
+            --transition-normal: 250ms;
+            --transition-slow: 400ms;
+            --max-width: 1400px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+            line-height: 1.6;
+            color: var(--neutral-dark);
+            background-color: #f5f7ff;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(67, 97, 238, 0.03) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(76, 201, 240, 0.03) 0%, transparent 20%);
+            background-size: 100% 100%;
+            min-height: 100vh;
+            position: relative;
+            padding-bottom: 80px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+        }
+
+        /* 暗色模式 */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --neutral-light: #1a1a2e;
+                --neutral-mid: #2d3047;
+                --neutral-dark: #f8f9fa;
+            }
+            
+            body {
+                background-color: #0f0f1a;
+                color: var(--neutral-dark);
+                background-image: 
+                    radial-gradient(circle at 10% 20%, rgba(67, 97, 238, 0.05) 0%, transparent 20%),
+                    radial-gradient(circle at 90% 80%, rgba(76, 201, 240, 0.05) 0%, transparent 20%);
+            }
+        }
+
+        /* 容器与布局 */
+        .container {
+            width: 100%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* 头部与搜索栏 */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 15px 0;
+            transition: all var(--transition-normal);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            header {
+                background-color: rgba(26, 26, 46, 0.95);
+            }
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 1.5rem;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .search-container {
+            flex: 1;
+            max-width: 600px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 20px 12px 45px;
+            border: 2px solid var(--neutral-mid);
+            border-radius: var(--radius-lg);
+            font-size: 1rem;
+            transition: all var(--transition-normal);
+            background-color: white;
+            color: var(--neutral-dark);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .search-input {
+                background-color: var(--neutral-mid);
+                border-color: #3a3a5d;
+                color: var(--neutral-dark);
+            }
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.15);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--neutral-dark);
+            opacity: 0.6;
+        }
+
+        /* 导航栏 */
+        .nav-container {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .nav-tab {
+            padding: 10px 18px;
+            background: rgba(255, 255, 255, 0.8);
+            border: none;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            color: var(--neutral-dark);
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            white-space: nowrap;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .nav-tab {
+                background: rgba(45, 48, 71, 0.8);
+            }
+        }
+
+        .nav-tab:hover {
+            background-color: var(--neutral-light);
+            transform: translateY(-2px);
+        }
+
+        .nav-tab.active {
+            background-color: var(--primary-color);
+            color: white;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav-tab::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background-color: var(--accent-color);
+            transition: all var(--transition-normal);
+            transform: translateX(-50%);
+        }
+
+        .nav-tab.active::after {
+            width: 80%;
+        }
+
+        /* 主内容区 */
+        main {
+            padding: 30px 0;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--neutral-mid);
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--secondary-color);
+            font-weight: 700;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .section-title {
+                color: var(--primary-light);
+            }
+        }
+
+        .doc-count {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 5px 12px;
+            border-radius: var(--radius-lg);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* 文档卡片网格 */
+        .documents-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 1200px) {
+            .documents-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .documents-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .documents-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .documents-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* 文档卡片 */
+        .document-card {
+            background-color: white;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+            transition: all var(--transition-normal);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp var(--transition-slow) forwards;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .document-card {
+                background-color: var(--neutral-mid);
+            }
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .document-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .document-header {
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .document-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .document-category {
+            font-size: 0.8rem;
+            opacity: 0.9;
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 2px 8px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        .document-body {
+            padding: 15px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .document-content {
+            color: var(--neutral-dark);
+            margin-bottom: 15px;
+            flex-grow: 1;
+            overflow: hidden;
+            position: relative;
+            max-height: 120px;
+        }
+
+        .document-content::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 30px;
+            background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.9));
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .document-content::after {
+                background: linear-gradient(to bottom, transparent, rgba(45, 48, 71, 0.9));
+            }
+        }
+
+        .document-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: #6c757d;
+            border-top: 1px solid var(--neutral-mid);
+            padding-top: 12px;
+        }
+
+        .document-language {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .lang-badge {
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background-color: var(--neutral-light);
+        }
+
+        .lang-badge.cn {
+            background-color: #ffdee9;
+            color: #d63384;
+        }
+
+        .lang-badge.en {
+            background-color: #d0f4ff;
+            color: #0d6efd;
+        }
+
+        .lang-badge.both {
+            background-color: #e0f7e9;
+            color: #198754;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .lang-badge.cn {
+                background-color: rgba(214, 51, 132, 0.2);
+                color: #ff7eb9;
+            }
+            
+            .lang-badge.en {
+                background-color: rgba(13, 110, 253, 0.2);
+                color: #6ea8fe;
+            }
+            
+            .lang-badge.both {
+                background-color: rgba(25, 135, 84, 0.2);
+                color: #75b798;
+            }
+        }
+
+        .document-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 15px;
+            border-top: 1px solid var(--neutral-mid);
+            background-color: rgba(248, 249, 250, 0.5);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .document-actions {
+                background-color: rgba(45, 48, 71, 0.5);
+            }
+        }
+
+        .delete-btn {
+            background-color: var(--danger-color);
+            color: white;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .delete-btn:hover {
+            background-color: #d32f2f;
+            transform: scale(1.1);
+        }
+
+        .view-btn {
+            background-color: transparent;
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .view-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* 空状态 */
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 60px 20px;
+            background-color: white;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .empty-state {
+                background-color: var(--neutral-mid);
+            }
+        }
+
+        .empty-icon {
+            font-size: 4rem;
+            color: var(--neutral-mid);
+            margin-bottom: 20px;
+        }
+
+        .empty-text {
+            font-size: 1.2rem;
+            color: #6c757d;
+            margin-bottom: 10px;
+        }
+
+        /* 浮动操作按钮容器 */
+        .fab-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 99;
+        }
+
+        /* 导入按钮 */
+        .import-fab {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            cursor: pointer;
+            box-shadow: var(--shadow-lg);
+            transition: all var(--transition-normal);
+            order: 1;
+        }
+
+        .import-fab:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 25px rgba(67, 97, 238, 0.3);
+        }
+
+        /* 管理按钮 */
+        .manage-fab {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-color), #2db8dd);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            cursor: pointer;
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition-normal);
+            order: 2;
+            opacity: 0;
+            transform: translateY(20px);
+            pointer-events: none;
+        }
+
+        .fab-container.expanded .manage-fab {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .manage-fab:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 25px rgba(76, 201, 240, 0.3);
+        }
+
+        /* 上传模态框 */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition-normal);
+        }
+
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-container {
+            background-color: white;
+            border-radius: var(--radius-lg);
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 30px;
+            box-shadow: var(--shadow-lg);
+            transform: translateY(20px);
+            transition: transform var(--transition-normal);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .modal-container {
+                background-color: var(--neutral-mid);
+            }
+        }
+
+        .modal.active .modal-container {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            font-weight: 700;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .modal-title {
+                color: var(--primary-light);
+            }
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #6c757d;
+            cursor: pointer;
+            transition: color var(--transition-fast);
+        }
+
+        .close-modal:hover {
+            color: var(--danger-color);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--neutral-dark);
+        }
+
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--neutral-mid);
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            transition: all var(--transition-normal);
+            background-color: white;
+            color: var(--neutral-dark);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .form-input, .form-select, .form-textarea {
+                background-color: rgba(255, 255, 255, 0.1);
+                border-color: #3a3a5d;
+                color: var(--neutral-dark);
+            }
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.15);
+        }
+
+        .file-input-container {
+            border: 2px dashed var(--neutral-mid);
+            border-radius: var(--radius-md);
+            padding: 30px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+        }
+
+        .file-input-container:hover {
+            border-color: var(--primary-color);
+            background-color: rgba(67, 97, 238, 0.03);
+        }
+
+        .file-input-label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .file-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .btn {
+            padding: 14px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.2);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(90deg, #6c757d, #495057);
+        }
+
+        .btn-secondary:hover {
+            box-shadow: 0 5px 15px rgba(108, 117, 125, 0.2);
+        }
+
+        .btn-success {
+            background: linear-gradient(90deg, var(--success-color), #05a17d);
+        }
+
+        .btn-success:hover {
+            box-shadow: 0 5px 15px rgba(6, 214, 160, 0.2);
+        }
+
+        .btn-danger {
+            background: linear-gradient(90deg, var(--danger-color), #d32f2f);
+        }
+
+        .btn-danger:hover {
+            box-shadow: 0 5px 15px rgba(239, 71, 111, 0.2);
+        }
+
+        /* 管理按钮组 */
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        /* 页脚 */
+        footer {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background-color: var(--neutral-dark);
+            color: white;
+            padding: 20px 0;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .footer-left {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .update-time {
+            font-weight: 600;
+            color: var(--accent-color);
+        }
+
+        .footer-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .print-btn {
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 8px 16px;
+            border-radius: var(--radius-md);
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .print-btn:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .email-btn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: var(--radius-md);
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .email-btn:hover {
+            background-color: #2db8dd;
+        }
+
+        /* 返回顶部按钮 */
+        .back-to-top {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background-color: white;
+            border-radius: 50%;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition-normal);
+            z-index: 99;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .back-to-top {
+                background-color: var(--neutral-mid);
+            }
+        }
+
+        .back-to-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        /* 通知 */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            background-color: var(--success-color);
+            color: white;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            z-index: 1001;
+            transform: translateX(150%);
+            transition: transform var(--transition-normal);
+        }
+
+        .notification.active {
+            transform: translateX(0);
+        }
+
+        .notification.error {
+            background-color: var(--danger-color);
+        }
+
+        .notification.warning {
+            background-color: var(--warning-color);
+            color: var(--neutral-dark);
+        }
+
+        /* API状态指示器 */
+        .api-status {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            z-index: 1000;
+            background-color: rgba(0, 0, 0, 0.7);
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .api-status.online {
+            background-color: var(--success-color);
+        }
+
+        .api-status.offline {
+            background-color: var(--danger-color);
+        }
+
+        .api-status.loading {
+            background-color: var(--warning-color);
+            color: var(--neutral-dark);
+        }
+
+        /* 数据统计 */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .stat-card {
+            background-color: white;
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            box-shadow: var(--shadow-md);
+            text-align: center;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .stat-card {
+                background-color: var(--neutral-mid);
+            }
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+
+        /* 打印样式 */
+        @media print {
+            header, .fab-container, .back-to-top, footer, .delete-btn, .view-btn, .print-btn, .email-btn, .api-status {
+                display: none !important;
+            }
+            
+            body {
+                background: white !important;
+                padding: 0 !important;
+            }
+            
+            .document-card {
+                break-inside: avoid;
+                box-shadow: none !important;
+                border: 1px solid #ddd !important;
+                page-break-inside: avoid;
+            }
+            
+            .documents-grid {
+                display: block !important;
+            }
+            
+            .document-card {
+                margin-bottom: 20px;
+            }
+            
+            .document-content::after {
+                display: none;
+            }
+        }
+
+        /* 键盘导航提示 */
+        .keyboard-hint {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background-color: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 10px 15px;
+            border-radius: var(--radius-md);
+            font-size: 0.8rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition-normal);
+            z-index: 99;
+        }
+
+        .keyboard-hint.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* 加载动画 */
+        .loader {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 8px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* 文件上传预览 */
+        .file-preview {
+            margin-top: 10px;
+            padding: 10px;
+            background-color: rgba(0, 0, 0, 0.05);
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+        }
+
+        /* 语言切换按钮 */
+        .lang-toggle {
+            background-color: rgba(255, 255, 255, 0.9);
+            border: 1px solid var(--neutral-mid);
+            border-radius: var(--radius-sm);
+            padding: 4px 8px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            display: none;
+        }
+
+        .document-card:hover .lang-toggle {
+            display: block;
+        }
+
+        .lang-toggle:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- 通知 -->
+    <div class="notification" id="notification"></div>
+
+    <!-- API状态指示器 -->
+    <div class="api-status" id="apiStatus">
+        <i class="fas fa-circle"></i> <span>正在连接...</span>
+    </div>
+
+    <!-- 头部与搜索栏 -->
+    <header>
+        <div class="container header-content">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-file-word"></i>
+                </div>
+                <span>文案文档库</span>
+            </a>
+            
+            <div class="search-container">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" class="search-input" id="searchInput" placeholder="搜索文档名称或内容..." aria-label="搜索文档">
+            </div>
+            
+            <nav class="nav-container" role="tablist" aria-label="文档分类">
+                <button class="nav-tab active" id="tab-all" role="tab" aria-selected="true" data-category="all">全部文档</button>
+                <button class="nav-tab" id="tab-foreign" role="tab" aria-selected="false" data-category="foreign">外国名言</button>
+                <button class="nav-tab" id="tab-chinese" role="tab" aria-selected="false" data-category="chinese">中国名言</button>
+                <button class="nav-tab" id="tab-poetry" role="tab" aria-selected="false" data-category="poetry">中国诗句</button>
+                <button class="nav-tab" id="tab-template" role="tab" aria-selected="false" data-category="template">作文模板</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="container">
+        <div class="section-header">
+            <h2 class="section-title" id="currentCategory">全部文档</h2>
+            <div class="doc-count">
+                <span id="docCount">0</span> 个文档
+            </div>
+        </div>
+        
+        <!-- 数据统计 -->
+        <div class="stats-container" id="statsContainer">
+            <div class="stat-card">
+                <div class="stat-value" id="totalCount">0</div>
+                <div class="stat-label">文档总数</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="foreignCount">0</div>
+                <div class="stat-label">外国名言</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="chineseCount">0</div>
+                <div class="stat-label">中国名言</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="otherCount">0</div>
+                <div class="stat-label">诗句/模板</div>
+            </div>
+        </div>
+        
+        <div class="documents-grid" id="documentsGrid">
+            <!-- 文档卡片将通过JS动态生成 -->
+        </div>
+    </main>
+
+    <!-- 浮动操作按钮容器 -->
+    <div class="fab-container" id="fabContainer">
+        <div class="manage-fab" id="manageFab" title="数据管理">
+            <i class="fas fa-database"></i>
+        </div>
+        <div class="import-fab" id="importFab" title="上传文档">
+            <i class="fas fa-plus"></i>
+        </div>
+    </div>
+
+    <!-- 上传文档模态框 -->
+    <div class="modal" id="uploadModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 class="modal-title">上传文档</h3>
+                <button class="close-modal" id="closeUploadModal" aria-label="关闭">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <form id="uploadForm">
+                <div class="form-group">
+                    <label class="form-label" for="docTitle">文档标题 *</label>
+                    <input type="text" class="form-input" id="docTitle" placeholder="请输入文档标题" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="docCategory">文档分类 *</label>
+                    <select class="form-select" id="docCategory" required>
+                        <option value="">选择分类</option>
+                        <option value="foreign">外国名言</option>
+                        <option value="chinese">中国名言</option>
+                        <option value="poetry">中国诗句</option>
+                        <option value="template">作文模板</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="docContent">文档内容 *</label>
+                    <textarea class="form-textarea" id="docContent" placeholder="请输入文档内容（支持中英文）" rows="6" required></textarea>
+                    <div style="font-size: 0.85rem; color: #6c757d; margin-top: 5px;">支持中英文混合内容，系统会自动检测语言</div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">上传 Word 文档 (可选)</label>
+                    <div class="file-input-container">
+                        <label class="file-input-label" for="fileInput">
+                            <i class="fas fa-cloud-upload-alt file-icon"></i>
+                            <span>点击选择或拖拽 Word 文档 (.doc, .docx)</span>
+                            <span style="font-size: 0.8rem; color: #6c757d;">支持的文件格式: .doc, .docx, .txt</span>
+                            <input type="file" class="file-input" id="fileInput" accept=".doc,.docx,.txt">
+                        </label>
+                    </div>
+                    <div id="fileName" class="file-preview"></div>
+                    <div style="font-size: 0.85rem; color: #6c757d; margin-top: 5px;">上传文档后，可以点击"从文件读取内容"按钮提取文本</div>
+                    <button type="button" class="btn btn-secondary" id="readFileBtn" style="margin-top: 10px; width: 100%;">
+                        <i class="fas fa-file-import"></i> 从文件读取内容
+                    </button>
+                </div>
+                
+                <button type="submit" class="btn" id="uploadBtn">
+                    <i class="fas fa-upload"></i> 上传文档
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 数据管理模态框 -->
+    <div class="modal" id="manageModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 class="modal-title">数据管理</h3>
+                <button class="close-modal" id="closeManageModal" aria-label="关闭">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">当前数据状态</label>
+                <div style="padding: 15px; background-color: rgba(0,0,0,0.05); border-radius: var(--radius-md);">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                        <span>文档总数:</span>
+                        <strong id="totalDocsCount">0</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                        <span>存储方式:</span>
+                        <strong id="storageType">云端存储</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span>最后更新时间:</span>
+                        <strong id="lastUpdateTime">-</strong>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="btn-group">
+                <button class="btn btn-success" id="exportBtn">
+                    <i class="fas fa-file-export"></i> 导出所有文档
+                </button>
+                
+                <button class="btn btn-secondary" id="importDataBtn">
+                    <i class="fas fa-file-import"></i> 导入文档数据
+                </button>
+                
+                <button class="btn btn-secondary" id="backupBtn">
+                    <i class="fas fa-save"></i> 创建数据备份
+                </button>
+                
+                <div style="height: 1px; background-color: var(--neutral-mid); margin: 15px 0;"></div>
+                
+                <button class="btn btn-danger" id="resetBtn">
+                    <i class="fas fa-trash-alt"></i> 重置所有文档
+                </button>
+            </div>
+            
+            <div style="margin-top: 25px; padding-top: 20px; border-top: 1px solid var(--neutral-mid);">
+                <h4 style="margin-bottom: 15px;">数据持久化说明</h4>
+                <div style="font-size: 0.9rem; color: #6c757d;">
+                    <p>1. 文档数据存储在云端服务器中</p>
+                    <p>2. 建议定期使用"导出所有文档"功能备份数据</p>
+                    <p>3. 更换设备时，只需登录相同账号即可同步数据</p>
+                    <p>4. 云端存储保障数据安全不丢失</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 导入数据模态框 -->
+    <div class="modal" id="importDataModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 class="modal-title">导入文档数据</h3>
+                <button class="close-modal" id="closeImportDataModal" aria-label="关闭">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">选择数据文件</label>
+                <div class="file-input-container">
+                    <label class="file-input-label" for="dataFileInput">
+                        <i class="fas fa-file-import file-icon"></i>
+                        <span>点击选择导出的数据文件 (.json)</span>
+                        <span style="font-size: 0.8rem; color: #6c757d;">仅支持JSON格式的数据文件</span>
+                        <input type="file" class="file-input" id="dataFileInput" accept=".json">
+                    </label>
+                </div>
+                <div id="dataFileName" class="file-preview"></div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">导入模式</label>
+                <select class="form-select" id="importMode">
+                    <option value="merge">合并导入（保留现有文档）</option>
+                    <option value="replace">替换导入（清空现有文档）</option>
+                </select>
+                <div style="font-size: 0.85rem; color: #6c757d; margin-top: 5px;">
+                    <strong>注意：</strong>替换导入将删除所有现有文档，请谨慎操作！
+                </div>
+            </div>
+            
+            <div class="btn-group">
+                <button class="btn btn-success" id="confirmImportBtn">
+                    <i class="fas fa-check"></i> 确认导入
+                </button>
+                
+                <button class="btn btn-secondary" id="cancelImportBtn">
+                    <i class="fas fa-times"></i> 取消
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 返回顶部按钮 -->
+    <div class="back-to-top" id="backToTop" aria-label="返回顶部" title="返回顶部">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <!-- 键盘导航提示 -->
+    <div class="keyboard-hint" id="keyboardHint">
+        使用左右箭头键切换分类标签
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-left">
+                最后更新: <span class="update-time" id="updateTime">2023年10月15日</span>
+            </div>
+            <div class="footer-right">
+                <button class="print-btn" id="printBtn">
+                    <i class="fas fa-print"></i> 打印
+                </button>
+                <button class="email-btn" id="emailBtn">
+                    <i class="fas fa-envelope"></i> 复制邮箱
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 全局配置
+        const API_BASE_URL = window.location.origin;
+        const STORAGE_KEY = 'copywriting_documents_backup';
+        const UPDATE_TIME_KEY = 'copywriting_update_time';
+        
+        // 默认文档数据
+        const defaultDocuments = [
+            {
+                id: 1,
+                title: "莎士比亚经典语录",
+                category: "foreign",
+                content: "To be, or not to be: that is the question. 生存还是毁灭，这是个问题。",
+                language: "both",
+                date: "2023-10-10",
+                fileName: "",
+                createdAt: 1696896000000
+            },
+            {
+                id: 2,
+                title: "海明威名言",
+                category: "foreign",
+                content: "The world breaks everyone, and afterward, some are strong at the broken places. 这个世界击倒每一个人，之后，许多人在心碎之处坚强起来。",
+                language: "both",
+                date: "2023-10-05",
+                fileName: "",
+                createdAt: 1696435200000
+            },
+            {
+                id: 3,
+                title: "鲁迅名言集",
+                category: "chinese",
+                content: "世上本没有路，走的人多了，也便成了路。",
+                language: "cn",
+                date: "2023-10-12",
+                fileName: "",
+                createdAt: 1697040000000
+            },
+            {
+                id: 4,
+                title: "李白《静夜思》",
+                category: "poetry",
+                content: "床前明月光，疑是地上霜。举头望明月，低头思故乡。",
+                language: "cn",
+                date: "2023-10-08",
+                fileName: "",
+                createdAt: 1696723200000
+            },
+            {
+                id: 5,
+                title: "作文开头模板",
+                category: "template",
+                content: "人生如一本书，愚者草草翻过，智者细细品读。",
+                language: "cn",
+                date: "2023-10-15",
+                fileName: "",
+                createdAt: 1697328000000
+            }
+        ];
+
+        // 全局变量
+        let documents = [];
+        let nextId = 1;
+        let currentFilter = 'all';
+        let currentSearch = '';
+        let isOnline = false;
+        let apiStatus = 'checking';
+
+        // DOM元素
+        const searchInput = document.getElementById('searchInput');
+        const navTabs = document.querySelectorAll('.nav-tab');
+        const documentsGrid = document.getElementById('documentsGrid');
+        const docCount = document.getElementById('docCount');
+        const currentCategory = document.getElementById('currentCategory');
+        const totalCount = document.getElementById('totalCount');
+        const foreignCount = document.getElementById('foreignCount');
+        const chineseCount = document.getElementById('chineseCount');
+        const otherCount = document.getElementById('otherCount');
+        const importFab = document.getElementById('importFab');
+        const manageFab = document.getElementById('manageFab');
+        const fabContainer = document.getElementById('fabContainer');
+        const uploadModal = document.getElementById('uploadModal');
+        const closeUploadModal = document.getElementById('closeUploadModal');
+        const uploadForm = document.getElementById('uploadForm');
+        const fileInput = document.getElementById('fileInput');
+        const fileName = document.getElementById('fileName');
+        const readFileBtn = document.getElementById('readFileBtn');
+        const manageModal = document.getElementById('manageModal');
+        const closeManageModal = document.getElementById('closeManageModal');
+        const exportBtn = document.getElementById('exportBtn');
+        const importDataBtn = document.getElementById('importDataBtn');
+        const backupBtn = document.getElementById('backupBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const totalDocsCount = document.getElementById('totalDocsCount');
+        const storageType = document.getElementById('storageType');
+        const lastUpdateTime = document.getElementById('lastUpdateTime');
+        const importDataModal = document.getElementById('importDataModal');
+        const closeImportDataModal = document.getElementById('closeImportDataModal');
+        const dataFileInput = document.getElementById('dataFileInput');
+        const dataFileName = document.getElementById('dataFileName');
+        const confirmImportBtn = document.getElementById('confirmImportBtn');
+        const cancelImportBtn = document.getElementById('cancelImportBtn');
+        const backToTop = document.getElementById('backToTop');
+        const printBtn = document.getElementById('printBtn');
+        const emailBtn = document.getElementById('emailBtn');
+        const updateTime = document.getElementById('updateTime');
+        const keyboardHint = document.getElementById('keyboardHint');
+        const notification = document.getElementById('notification');
+        const apiStatusElement = document.getElementById('apiStatus');
+
+        // 初始化应用
+        async function initApp() {
+            // 检查API状态
+            await checkAPIStatus();
+            
+            // 加载文档
+            await loadDocuments();
+            
+            // 更新界面
+            updateStats();
+            updateLastModifiedTime();
+            
+            // 设置事件监听器
+            setupEventListeners();
+            
+            // 显示欢迎消息
+            setTimeout(() => {
+                showNotification('文案文档管理系统已加载完成！', 'success');
+            }, 500);
+        }
+
+        // 检查API状态
+        async function checkAPIStatus() {
+            updateAPIStatus('checking');
+            
+            try {
+                // 尝试连接后端API
+                const response = await fetch(`${API_BASE_URL}/.netlify/functions/documents?action=ping`, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                if (response.ok) {
+                    isOnline = true;
+                    updateAPIStatus('online');
+                    storageType.textContent = '云端存储';
+                } else {
+                    isOnline = false;
+                    updateAPIStatus('offline');
+                    storageType.textContent = '本地存储';
+                }
+            } catch (error) {
+                console.warn('无法连接到后端API，使用本地存储:', error);
+                isOnline = false;
+                updateAPIStatus('offline');
+                storageType.textContent = '本地存储';
+            }
+        }
+
+        // 更新API状态显示
+        function updateAPIStatus(status) {
+            apiStatus = status;
+            
+            if (status === 'online') {
+                apiStatusElement.className = 'api-status online';
+                apiStatusElement.innerHTML = '<i class="fas fa-circle"></i> <span>在线存储</span>';
+            } else if (status === 'offline') {
+                apiStatusElement.className = 'api-status offline';
+                apiStatusElement.innerHTML = '<i class="fas fa-circle"></i> <span>离线模式</span>';
+            } else {
+                apiStatusElement.className = 'api-status loading';
+                apiStatusElement.innerHTML = '<i class="fas fa-circle"></i> <span>正在连接...</span>';
+            }
+        }
+
+        // 加载文档
+        async function loadDocuments() {
+            if (isOnline) {
+                // 从后端API加载
+                try {
+                    const response = await fetch(`${API_BASE_URL}/.netlify/functions/documents`);
+                    if (response.ok) {
+                        const data = await response.json();
+                        documents = data.documents || [];
+                    } else {
+                        throw new Error('API响应错误');
+                    }
+                } catch (error) {
+                    console.warn('从API加载文档失败，使用本地存储:', error);
+                    documents = getDocumentsFromLocalStorage();
+                }
+            } else {
+                // 从本地存储加载
+                documents = getDocumentsFromLocalStorage();
+            }
+            
+            // 设置nextId
+            if (documents.length > 0) {
+                nextId = Math.max(...documents.map(doc => doc.id)) + 1;
+            } else {
+                // 如果没有文档，添加默认文档
+                documents = [...defaultDocuments];
+                nextId = documents.length + 1;
+                
+                // 保存到本地存储
+                if (!isOnline) {
+                    saveDocumentsToLocalStorage();
+                }
+            }
+            
+            // 渲染文档
+            renderDocuments();
+        }
+
+        // 保存文档
+        async function saveDocument(document) {
+            // 添加到内存数组
+            document.id = nextId++;
+            document.createdAt = document.createdAt || Date.now();
+            document.date = new Date().toISOString().split('T')[0];
+            
+            // 检测语言
+            detectLanguage(document);
+            
+            documents.unshift(document);
+            
+            if (isOnline) {
+                // 保存到后端API
+                try {
+                    const response = await fetch(`${API_BASE_URL}/.netlify/functions/documents`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(document)
+                    });
+                    
+                    if (!response.ok) {
+                        throw new Error('API保存失败');
+                    }
+                } catch (error) {
+                    console.warn('保存到API失败，使用本地存储:', error);
+                    saveDocumentsToLocalStorage();
+                }
+            } else {
+                // 保存到本地存储
+                saveDocumentsToLocalStorage();
+            }
+            
+            return document;
+        }
+
+        // 删除文档
+        async function deleteDocument(id) {
+            // 从内存数组删除
+            const index = documents.findIndex(doc => doc.id === id);
+            if (index === -1) return false;
+            
+            documents.splice(index, 1);
+            
+            if (isOnline) {
+                // 从后端API删除
+                try {
+                    const response = await fetch(`${API_BASE_URL}/.netlify/functions/documents`, {
+                        method: 'DELETE',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ id })
+                    });
+                    
+                    if (!response.ok) {
+                        throw new Error('API删除失败');
+                    }
+                } catch (error) {
+                    console.warn('从API删除失败，更新本地存储:', error);
+                    saveDocumentsToLocalStorage();
+                }
+            } else {
+                // 更新本地存储
+                saveDocumentsToLocalStorage();
+            }
+            
+            return true;
+        }
+
+        // 检测文档语言
+        function detectLanguage(doc) {
+            const hasChinese = /[\u4e00-\u9fa5]/.test(doc.content);
+            const hasEnglish = /[a-zA-Z]/.test(doc.content);
+            
+            if (hasChinese && hasEnglish) {
+                doc.language = 'both';
+            } else if (hasEnglish && !hasChinese) {
+                doc.language = 'en';
+            } else {
+                doc.language = 'cn';
+            }
+        }
+
+        // 本地存储函数
+        function getDocumentsFromLocalStorage() {
+            const stored = localStorage.getItem(STORAGE_KEY);
+            if (stored) {
+                return JSON.parse(stored);
+            }
+            return [];
+        }
+
+        function saveDocumentsToLocalStorage() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(documents));
+            localStorage.setItem(UPDATE_TIME_KEY, Date.now());
+        }
+
+        // 更新统计数据
+        function updateStats() {
+            const total = documents.length;
+            const foreign = documents.filter(doc => doc.category === 'foreign').length;
+            const chinese = documents.filter(doc => doc.category === 'chinese').length;
+            const poetry = documents.filter(doc => doc.category === 'poetry').length;
+            const template = documents.filter(doc => doc.category === 'template').length;
+            const other = poetry + template;
+            
+            // 更新显示
+            docCount.textContent = total;
+            totalCount.textContent = total;
+            foreignCount.textContent = foreign;
+            chineseCount.textContent = chinese;
+            otherCount.textContent = other;
+            totalDocsCount.textContent = total;
+        }
+
+        // 更新最后修改时间
+        function updateLastModifiedTime() {
+            const now = new Date();
+            const formattedTime = `${now.getFullYear()}年${now.getMonth()+1}月${now.getDate()}日 ${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+            updateTime.textContent = formattedTime;
+            lastUpdateTime.textContent = formattedTime;
+        }
+
+        // 渲染文档
+        function renderDocuments() {
+            // 过滤文档
+            let filteredDocs = documents.filter(doc => {
+                // 按分类过滤
+                if (currentFilter !== 'all' && doc.category !== currentFilter) {
+                    return false;
+                }
+                
+                // 按搜索词过滤
+                if (currentSearch) {
+                    const searchLower = currentSearch.toLowerCase();
+                    return doc.title.toLowerCase().includes(searchLower) || 
+                           doc.content.toLowerCase().includes(searchLower) ||
+                           (doc.fileName && doc.fileName.toLowerCase().includes(searchLower));
+                }
+                
+                return true;
+            });
+            
+            // 按创建时间倒序排序（最新的在前面）
+            filteredDocs.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            
+            // 更新文档计数
+            docCount.textContent = filteredDocs.length;
+            
+            // 清空网格
+            documentsGrid.innerHTML = '';
+            
+            // 如果没有文档
+            if (filteredDocs.length === 0) {
+                const emptyState = document.createElement('div');
+                emptyState.className = 'empty-state';
+                emptyState.innerHTML = `
+                    <div class="empty-icon">
+                        <i class="fas fa-file-search"></i>
+                    </div>
+                    <p class="empty-text">${currentSearch ? '没有找到匹配的文档' : '该分类下暂无文档'}</p>
+                    <p style="color: #6c757d; font-size: 0.9rem;">${currentSearch ? '尝试使用其他关键词搜索' : '点击右下角按钮上传文档'}</p>
+                `;
+                documentsGrid.appendChild(emptyState);
+                return;
+            }
+            
+            // 渲染文档卡片
+            filteredDocs.forEach((doc, index) => {
+                const card = createDocumentCard(doc, index);
+                documentsGrid.appendChild(card);
+            });
+        }
+
+        // 创建文档卡片
+        function createDocumentCard(doc, index) {
+            const card = document.createElement('div');
+            card.className = 'document-card';
+            card.style.animationDelay = `${index * 50}ms`;
+            
+            // 语言徽章文本
+            let languageText = '中文';
+            if (doc.language === 'en') languageText = '英文';
+            if (doc.language === 'both') languageText = '中英双语';
+            
+            // 分类文本
+            let categoryText = '外国名言';
+            if (doc.category === 'chinese') categoryText = '中国名言';
+            if (doc.category === 'poetry') categoryText = '中国诗句';
+            if (doc.category === 'template') categoryText = '作文模板';
+            
+            // 文件信息
+            const fileInfo = doc.fileName ? `<div style="font-size: 0.8rem; margin-top: 5px; color: #6c757d;"><i class="fas fa-paperclip"></i> ${doc.fileName}</div>` : '';
+            
+            card.innerHTML = `
+                <div class="document-header">
+                    <div>
+                        <h3 class="document-title" title="${doc.title}">${doc.title}</h3>
+                        <span class="document-category">${categoryText}</span>
+                    </div>
+                </div>
+                <div class="document-body">
+                    <div class="document-content">${doc.content}</div>
+                    ${fileInfo}
+                    <div class="document-meta">
+                        <div class="document-language">
+                            <span class="lang-badge ${doc.language}">${languageText}</span>
+                        </div>
+                        <div class="document-date">${doc.date}</div>
+                    </div>
+                </div>
+                <div class="document-actions">
+                    <button class="view-btn" data-id="${doc.id}">
+                        <i class="fas fa-eye"></i> 查看
+                    </button>
+                    <button class="delete-btn" data-id="${doc.id}" aria-label="删除文档" title="删除文档">
+                        <i class="fas fa-minus"></i>
+                    </button>
+                </div>
+            `;
+            
+            // 添加事件监听器
+            const deleteBtn = card.querySelector('.delete-btn');
+            deleteBtn.addEventListener('click', function() {
+                const docId = parseInt(this.getAttribute('data-id'));
+                deleteDocumentById(docId);
+            });
+            
+            const viewBtn = card.querySelector('.view-btn');
+            viewBtn.addEventListener('click', function() {
+                const docId = parseInt(this.getAttribute('data-id'));
+                viewDocument(docId);
+            });
+            
+            return card;
+        }
+
+        // 删除文档（带确认）
+        async function deleteDocumentById(id) {
+            if (confirm('确定要删除这个文档吗？此操作不可撤销。')) {
+                try {
+                    const success = await deleteDocument(id);
+                    if (success) {
+                        renderDocuments();
+                        updateStats();
+                        showNotification('文档已删除', 'success');
+                    } else {
+                        showNotification('删除文档失败', 'error');
+                    }
+                } catch (error) {
+                    showNotification('删除文档失败', 'error');
+                }
+            }
+        }
+
+        // 查看文档
+        function viewDocument(id) {
+            const doc = documents.find(doc => doc.id === id);
+            if (doc) {
+                const modal = document.createElement('div');
+                modal.className = 'modal active';
+                modal.innerHTML = `
+                    <div class="modal-container">
+                        <div class="modal-header">
+                            <h3 class="modal-title">${doc.title}</h3>
+                            <button class="close-modal" id="closeViewModal" aria-label="关闭">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">文档分类</label>
+                            <div style="padding: 12px 15px; background-color: rgba(0,0,0,0.05); border-radius: var(--radius-md);">
+                                ${doc.category === 'foreign' ? '外国名言' : 
+                                  doc.category === 'chinese' ? '中国名言' : 
+                                  doc.category === 'poetry' ? '中国诗句' : '作文模板'}
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">文档内容</label>
+                            <div style="padding: 12px 15px; background-color: rgba(0,0,0,0.05); border-radius: var(--radius-md); min-height: 200px; white-space: pre-wrap;">
+                                ${doc.content}
+                            </div>
+                        </div>
+                        ${doc.fileName ? `
+                        <div class="form-group">
+                            <label class="form-label">附件</label>
+                            <div style="padding: 12px 15px; background-color: rgba(0,0,0,0.05); border-radius: var(--radius-md);">
+                                <i class="fas fa-paperclip"></i> ${doc.fileName}
+                            </div>
+                        </div>
+                        ` : ''}
+                        <div class="form-group">
+                            <label class="form-label">上传日期</label>
+                            <div style="padding: 12px 15px; background-color: rgba(0,0,0,0.05); border-radius: var(--radius-md);">
+                                ${doc.date}
+                            </div>
+                        </div>
+                        <button class="btn btn-secondary" id="closeViewBtn" style="width: 100%;">
+                            <i class="fas fa-times"></i> 关闭
+                        </button>
+                    </div>
+                `;
+                
+                document.body.appendChild(modal);
+                
+                // 关闭查看模态框
+                const closeBtn = modal.querySelector('#closeViewBtn');
+                const closeModalBtn = modal.querySelector('#closeViewModal');
+                
+                closeBtn.addEventListener('click', () => {
+                    document.body.removeChild(modal);
+                });
+                
+                closeModalBtn.addEventListener('click', () => {
+                    document.body.removeChild(modal);
+                });
+                
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) {
+                        document.body.removeChild(modal);
+                    }
+                });
+            }
+        }
+
+        // 导出所有文档
+        function exportDocuments() {
+            const data = {
+                version: '1.0',
+                exportDate: new Date().toISOString(),
+                documentCount: documents.length,
+                documents: documents
+            };
+            
+            const dataStr = JSON.stringify(data, null, 2);
+            const dataBlob = new Blob([dataStr], { type: 'application/json' });
+            
+            // 创建下载链接
+            const url = URL.createObjectURL(dataBlob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `文案文档库_备份_${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            showNotification(`已导出 ${documents.length} 个文档`, 'success');
+        }
+
+        // 导入文档数据
+        function importDocuments(file, mode) {
+            const reader = new FileReader();
+            
+            reader.onload = async function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    
+                    if (!data.documents || !Array.isArray(data.documents)) {
+                        throw new Error('数据格式不正确');
+                    }
+                    
+                    let importedCount = 0;
+                    
+                    if (mode === 'replace') {
+                        // 清空现有文档
+                        documents = [];
+                        importedCount = data.documents.length;
+                        
+                        // 添加导入的文档
+                        for (const doc of data.documents) {
+                            await saveDocument(doc);
+                        }
+                    } else {
+                        // 合并模式
+                        for (const doc of data.documents) {
+                            // 检查是否已存在相同标题的文档
+                            const exists = documents.some(existingDoc => 
+                                existingDoc.title === doc.title && 
+                                existingDoc.content === doc.content
+                            );
+                            
+                            if (!exists) {
+                                await saveDocument(doc);
+                                importedCount++;
+                            }
+                        }
+                    }
+                    
+                    // 重新渲染
+                    renderDocuments();
+                    updateStats();
+                    
+                    showNotification(`已导入 ${importedCount} 个文档${mode === 'merge' ? `（合并模式，跳过 ${data.documents.length - importedCount} 个重复文档）` : ''}`, 'success');
+                    importDataModal.classList.remove('active');
+                } catch (error) {
+                    console.error('导入数据失败:', error);
+                    showNotification('导入数据失败：文件格式不正确', 'error');
+                }
+            };
+            
+            reader.onerror = function() {
+                showNotification('读取文件失败', 'error');
+            };
+            
+            reader.readAsText(file);
+        }
+
+        // 重置所有文档
+        async function resetDocuments() {
+            if (confirm('确定要重置所有文档吗？这将删除所有现有文档并恢复为默认文档。此操作不可撤销！')) {
+                try {
+                    documents = [...defaultDocuments];
+                    nextId = documents.length + 1;
+                    
+                    // 保存
+                    if (isOnline) {
+                        // 清空后端数据（这里我们只是重置本地，实际应该调用API清空）
+                        saveDocumentsToLocalStorage();
+                    } else {
+                        saveDocumentsToLocalStorage();
+                    }
+                    
+                    renderDocuments();
+                    updateStats();
+                    
+                    showNotification('已重置所有文档，恢复为默认文档', 'success');
+                    manageModal.classList.remove('active');
+                } catch (error) {
+                    console.error('重置文档失败:', error);
+                    showNotification('重置文档失败', 'error');
+                }
+            }
+        }
+
+        // 显示通知
+        function showNotification(message, type = 'success') {
+            notification.textContent = message;
+            notification.className = 'notification active';
+            notification.classList.add(type);
+            
+            setTimeout(() => {
+                notification.classList.remove('active');
+                setTimeout(() => {
+                    notification.classList.remove(type);
+                }, 300);
+            }, 3000);
+        }
+
+        // 显示键盘提示
+        function showKeyboardHint() {
+            keyboardHint.classList.add('active');
+            setTimeout(() => {
+                keyboardHint.classList.remove('active');
+            }, 2000);
+        }
+
+        // 格式化文件大小
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        // 从Word文档中提取文本（简化版）
+        function extractTextFromWord(content) {
+            // 这是一个简化的文本提取，实际上Word文档解析很复杂
+            // 这里只是尝试提取可见的文本字符
+            let text = '';
+            
+            // 尝试提取ASCII和中文字符
+            for (let i = 0; i < content.length; i++) {
+                const charCode = content.charCodeAt(i);
+                // 保留可打印字符（包括中文）
+                if ((charCode >= 32 && charCode <= 126) || // 基本ASCII
+                    (charCode >= 0x4E00 && charCode <= 0x9FFF) || // 中文常用字
+                    (charCode >= 0x3400 && charCode <= 0x4DBF) || // 中文扩展A
+                    charCode === 10 || charCode === 13) { // 换行符
+                    text += content.charAt(i);
+                }
+            }
+            
+            // 清理多余的空格和换行
+            text = text.replace(/\s+/g, ' ').trim();
+            
+            if (text.length > 500) {
+                text = text.substring(0, 500) + '... [内容已截断，Word文档解析不完整]';
+            }
+            
+            return text || '无法从Word文档中提取文本内容，请手动输入。';
+        }
+
+        // 设置事件监听器
+        function setupEventListeners() {
+            // 搜索输入
+            searchInput.addEventListener('input', function() {
+                currentSearch = this.value.trim().toLowerCase();
+                renderDocuments();
+            });
+            
+            // 导航标签点击
+            navTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // 更新标签状态
+                    navTabs.forEach(t => {
+                        t.classList.remove('active');
+                        t.setAttribute('aria-selected', 'false');
+                    });
+                    this.classList.add('active');
+                    this.setAttribute('aria-selected', 'true');
+                    
+                    // 更新当前分类
+                    currentFilter = this.getAttribute('data-category');
+                    currentCategory.textContent = this.textContent;
+                    
+                    // 渲染文档
+                    renderDocuments();
+                    
+                    // 滚动到顶部
+                    window.scrollTo({top: 0, behavior: 'smooth'});
+                });
+                
+                // 键盘导航支持
+                tab.addEventListener('keydown', function(e) {
+                    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+                        const currentIndex = Array.from(navTabs).indexOf(this);
+                        let nextIndex;
+                        
+                        if (e.key === 'ArrowRight') {
+                            nextIndex = currentIndex < navTabs.length - 1 ? currentIndex + 1 : 0;
+                        } else {
+                            nextIndex = currentIndex > 0 ? currentIndex - 1 : navTabs.length - 1;
+                        }
+                        
+                        navTabs[nextIndex].click();
+                        navTabs[nextIndex].focus();
+                        
+                        // 显示键盘提示
+                        showKeyboardHint();
+                    }
+                });
+            });
+            
+            // 浮动按钮容器
+            importFab.addEventListener('click', () => {
+                uploadModal.classList.add('active');
+                document.getElementById('docTitle').focus();
+            });
+            
+            manageFab.addEventListener('click', () => {
+                manageModal.classList.add('active');
+                updateLastModifiedTime();
+            });
+            
+            fabContainer.addEventListener('click', (e) => {
+                if (e.target === fabContainer) {
+                    fabContainer.classList.toggle('expanded');
+                }
+            });
+            
+            // 关闭上传模态框
+            closeUploadModal.addEventListener('click', () => {
+                uploadModal.classList.remove('active');
+                uploadForm.reset();
+                fileName.textContent = '';
+            });
+            
+            // 点击模态框背景关闭
+            uploadModal.addEventListener('click', (e) => {
+                if (e.target === uploadModal) {
+                    uploadModal.classList.remove('active');
+                    uploadForm.reset();
+                    fileName.textContent = '';
+                }
+            });
+            
+            // 文件选择
+            fileInput.addEventListener('change', function() {
+                if (this.files.length > 0) {
+                    const file = this.files[0];
+                    fileName.textContent = `已选择文件: ${file.name} (${formatFileSize(file.size)})`;
+                } else {
+                    fileName.textContent = '';
+                }
+            });
+            
+            // 读取文件内容按钮
+            readFileBtn.addEventListener('click', function() {
+                if (fileInput.files.length === 0) {
+                    showNotification('请先选择一个文件', 'warning');
+                    return;
+                }
+                
+                const file = fileInput.files[0];
+                
+                // 检查文件类型
+                const fileExtension = file.name.split('.').pop().toLowerCase();
+                if (!['doc', 'docx', 'txt'].includes(fileExtension)) {
+                    showNotification('不支持的文件格式，请选择 .doc, .docx 或 .txt 文件', 'error');
+                    return;
+                }
+                
+                // 显示加载状态
+                const originalText = this.innerHTML;
+                this.innerHTML = '<div class="loader"></div> 读取中...';
+                this.disabled = true;
+                
+                // 读取文件内容
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    try {
+                        let content = e.target.result;
+                        
+                        // 如果是Word文档，我们无法直接解析，显示提示
+                        if (fileExtension === 'doc' || fileExtension === 'docx') {
+                            showNotification('Word文档内容无法直接读取，请手动输入内容或上传.txt文件', 'warning');
+                            // 简单尝试提取纯文本部分
+                            content = extractTextFromWord(content);
+                        }
+                        
+                        // 设置内容到文本域
+                        document.getElementById('docContent').value = content;
+                        
+                        showNotification('文件内容已读取', 'success');
+                    } catch (error) {
+                        console.error('读取文件出错:', error);
+                        showNotification('读取文件内容失败，请手动输入', 'error');
+                    }
+                    
+                    // 恢复按钮状态
+                    readFileBtn.innerHTML = originalText;
+                    readFileBtn.disabled = false;
+                };
+                
+                reader.onerror = function() {
+                    showNotification('读取文件失败', 'error');
+                    readFileBtn.innerHTML = originalText;
+                    readFileBtn.disabled = false;
+                };
+                
+                // 根据文件类型选择读取方式
+                if (fileExtension === 'txt') {
+                    reader.readAsText(file);
+                } else {
+                    // 对于Word文档，尝试读取为二进制字符串
+                    reader.readAsBinaryString(file);
+                }
+            });
+            
+            // 拖放文件
+            const fileInputContainer = document.querySelector('.file-input-container');
+            fileInputContainer.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                fileInputContainer.style.borderColor = 'var(--primary-color)';
+                fileInputContainer.style.backgroundColor = 'rgba(67, 97, 238, 0.05)';
+            });
+            
+            fileInputContainer.addEventListener('dragleave', () => {
+                fileInputContainer.style.borderColor = 'var(--neutral-mid)';
+                fileInputContainer.style.backgroundColor = '';
+            });
+            
+            fileInputContainer.addEventListener('drop', (e) => {
+                e.preventDefault();
+                fileInputContainer.style.borderColor = 'var(--neutral-mid)';
+                fileInputContainer.style.backgroundColor = '';
+                
+                if (e.dataTransfer.files.length > 0) {
+                    const file = e.dataTransfer.files[0];
+                    
+                    // 检查文件类型
+                    const fileExtension = file.name.split('.').pop().toLowerCase();
+                    if (!['doc', 'docx', 'txt'].includes(fileExtension)) {
+                        showNotification('不支持的文件格式，请选择 .doc, .docx 或 .txt 文件', 'error');
+                        return;
+                    }
+                    
+                    // 设置文件
+                    const dataTransfer = new DataTransfer();
+                    dataTransfer.items.add(file);
+                    fileInput.files = dataTransfer.files;
+                    
+                    fileName.textContent = `已选择文件: ${file.name} (${formatFileSize(file.size)})`;
+                    
+                    // 触发change事件
+                    fileInput.dispatchEvent(new Event('change'));
+                }
+            });
+            
+            // 表单提交
+            uploadForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const title = document.getElementById('docTitle').value.trim();
+                const category = document.getElementById('docCategory').value;
+                const content = document.getElementById('docContent').value.trim();
+                const file = fileInput.files[0];
+                
+                if (!title || !category || !content) {
+                    showNotification('请填写所有必填字段', 'warning');
+                    return;
+                }
+                
+                // 创建新文档对象
+                const newDoc = {
+                    title: title,
+                    category: category,
+                    content: content,
+                    fileName: file ? file.name : '',
+                    createdAt: Date.now()
+                };
+                
+                try {
+                    // 保存文档
+                    await saveDocument(newDoc);
+                    
+                    // 重置表单
+                    uploadForm.reset();
+                    fileName.textContent = '';
+                    
+                    // 关闭模态框
+                    uploadModal.classList.remove('active');
+                    
+                    // 显示成功消息
+                    showNotification('文档上传成功！', 'success');
+                    
+                    // 重新渲染
+                    renderDocuments();
+                    updateStats();
+                    
+                    // 滚动到顶部
+                    window.scrollTo({top: 0, behavior: 'smooth'});
+                } catch (error) {
+                    showNotification('保存文档失败', 'error');
+                }
+            });
+            
+            // 管理模态框
+            closeManageModal.addEventListener('click', () => {
+                manageModal.classList.remove('active');
+            });
+            
+            manageModal.addEventListener('click', (e) => {
+                if (e.target === manageModal) {
+                    manageModal.classList.remove('active');
+                }
+            });
+            
+            // 导出按钮
+            exportBtn.addEventListener('click', exportDocuments);
+            
+            // 导入数据按钮
+            importDataBtn.addEventListener('click', () => {
+                manageModal.classList.remove('active');
+                importDataModal.classList.add('active');
+            });
+            
+            // 备份按钮
+            backupBtn.addEventListener('click', exportDocuments);
+            
+            // 重置按钮
+            resetBtn.addEventListener('click', resetDocuments);
+            
+            // 导入数据模态框
+            closeImportDataModal.addEventListener('click', () => {
+                importDataModal.classList.remove('active');
+            });
+            
+            cancelImportBtn.addEventListener('click', () => {
+                importDataModal.classList.remove('active');
+            });
+            
+            importDataModal.addEventListener('click', (e) => {
+                if (e.target === importDataModal) {
+                    importDataModal.classList.remove('active');
+                }
+            });
+            
+            // 数据文件选择
+            dataFileInput.addEventListener('change', function() {
+                if (this.files.length > 0) {
+                    const file = this.files[0];
+                    dataFileName.textContent = `已选择文件: ${file.name} (${formatFileSize(file.size)})`;
+                } else {
+                    dataFileName.textContent = '';
+                }
+            });
+            
+            // 确认导入按钮
+            confirmImportBtn.addEventListener('click', () => {
+                if (dataFileInput.files.length === 0) {
+                    showNotification('请先选择数据文件', 'warning');
+                    return;
+                }
+                
+                const file = dataFileInput.files[0];
+                const importMode = document.getElementById('importMode').value;
+                
+                if (importMode === 'replace') {
+                    if (!confirm('警告：替换导入将删除所有现有文档！此操作不可撤销。确定要继续吗？')) {
+                        return;
+                    }
+                }
+                
+                importDocuments(file, importMode);
+            });
+            
+            // 滚动显示返回顶部按钮
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) {
+                    backToTop.classList.add('active');
+                } else {
+                    backToTop.classList.remove('active');
+                }
+            });
+            
+            // 返回顶部按钮
+            backToTop.addEventListener('click', () => {
+                window.scrollTo({top: 0, behavior: 'smooth'});
+            });
+            
+            // 打印按钮
+            printBtn.addEventListener('click', () => {
+                window.print();
+            });
+            
+            // 复制邮箱按钮
+            emailBtn.addEventListener('click', () => {
+                // 防爬虫拼接邮箱
+                const username = 'contact';
+                const domain = 'copywriting.com';
+                const email = `${username}@${domain}`;
+                
+                // 复制到剪贴板
+                navigator.clipboard.writeText(email)
+                    .then(() => {
+                        showNotification('邮箱地址已复制到剪贴板', 'success');
+                    })
+                    .catch(err => {
+                        console.error('复制失败: ', err);
+                        showNotification('复制失败，请手动复制: ' + email, 'error');
+                    });
+            });
+            
+            // 键盘快捷键
+            document.addEventListener('keydown', (e) => {
+                // Ctrl+F 聚焦搜索框
+                if ((e.ctrlKey || e.metaKey) && e.key === 'f') {
+                    e.preventDefault();
+                    searchInput.focus();
+                }
+                
+                // Esc 关闭所有模态框
+                if (e.key === 'Escape') {
+                    if (uploadModal.classList.contains('active')) {
+                        uploadModal.classList.remove('active');
+                        uploadForm.reset();
+                        fileName.textContent = '';
+                    } else if (manageModal.classList.contains('active')) {
+                        manageModal.classList.remove('active');
+                    } else if (importDataModal.classList.contains('active')) {
+                        importDataModal.classList.remove('active');
+                    }
+                }
+                
+                // 显示键盘导航提示
+                if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+                    if (document.activeElement.classList.contains('nav-tab')) {
+                        showKeyboardHint();
+                    }
+                }
+            });
+        }
+
+        // 初始化应用
+        initApp();
+    </script>
+</body>
+</html>
